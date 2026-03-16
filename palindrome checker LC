@@ -1,0 +1,29 @@
+class Solution {
+public:
+    bool isPalindrome(string s) {
+
+         int length = s.size();  // Use vector/string size
+        int stop = 0;
+        int count = 0;
+
+        for(int i = 0; i <= length/2; i++) {
+            for(int r = length-1-i; r >= length/2; r--) {
+                if(s[i] == s[r]) {
+                    count++;
+                }
+
+                if(i == r) {
+                    stop++;
+                    break;
+                }
+            }
+
+            if(stop != 0) {
+                break;
+            }
+        }
+
+        return count == length;
+    }
+};
+ 
